@@ -1,0 +1,1131 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>⚡ Les IA en 2025 — Guide pour Collégiens</title>
+<style>
+  :root {
+    --bg: #0D1117;
+    --bg2: #161B22;
+    --bg3: #21262D;
+    --text: #E6EDF3;
+    --text2: #8B949E;
+    --accent: #7C3AED;
+    --accent2: #A855F7;
+    --gold: #F59E0B;
+    --green: #10B981;
+    --red: #EF4444;
+    --blue: #3B82F6;
+    --border: #30363D;
+    --card: #161B22;
+    --shadow: 0 4px 24px rgba(0,0,0,0.4);
+    --radius: 12px;
+    --nav-w: 240px;
+  }
+  [data-theme="light"] {
+    --bg: #F8FAFC;
+    --bg2: #FFFFFF;
+    --bg3: #F1F5F9;
+    --text: #0F172A;
+    --text2: #64748B;
+    --border: #E2E8F0;
+    --card: #FFFFFF;
+    --shadow: 0 4px 24px rgba(0,0,0,0.08);
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    transition: background 0.3s, color 0.3s;
+  }
+
+  /* ─── NAV ─── */
+  #sidenav {
+    position: fixed; top: 0; left: 0; bottom: 0; width: var(--nav-w);
+    background: var(--bg2); border-right: 1px solid var(--border);
+    display: flex; flex-direction: column;
+    z-index: 100; overflow-y: auto; transition: transform 0.3s;
+  }
+  .nav-logo {
+    padding: 20px 16px 12px;
+    font-size: 1.1rem; font-weight: 800;
+    background: linear-gradient(135deg, var(--accent), var(--gold));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .nav-logo span { display: block; font-size: 0.7rem; font-weight: 500; color: var(--text2); -webkit-text-fill-color: var(--text2); }
+  #search-box {
+    margin: 8px 12px;
+    padding: 8px 12px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--bg3);
+    color: var(--text);
+    font-size: 0.85rem;
+    width: calc(100% - 24px);
+    outline: none;
+  }
+  #search-box:focus { border-color: var(--accent); }
+  .nav-section { padding: 8px 0; }
+  .nav-label {
+    padding: 4px 16px;
+    font-size: 0.65rem; font-weight: 700; letter-spacing: 0.1em;
+    color: var(--text2); text-transform: uppercase;
+  }
+  .nav-link {
+    display: block; padding: 7px 16px;
+    color: var(--text2); text-decoration: none; font-size: 0.85rem;
+    border-left: 3px solid transparent;
+    transition: all 0.2s;
+  }
+  .nav-link:hover, .nav-link.active {
+    color: var(--text); background: var(--bg3); border-left-color: var(--accent);
+  }
+  .nav-footer {
+    margin-top: auto; padding: 12px 16px;
+    display: flex; gap: 8px; align-items: center;
+  }
+  #theme-btn {
+    padding: 6px 12px; border-radius: 6px;
+    border: 1px solid var(--border); background: var(--bg3);
+    color: var(--text); cursor: pointer; font-size: 0.8rem;
+    flex: 1; transition: all 0.2s;
+  }
+  #theme-btn:hover { border-color: var(--accent); }
+
+  /* ─── MAIN ─── */
+  #main { margin-left: var(--nav-w); min-height: 100vh; }
+
+  /* ─── HERO ─── */
+  #hero {
+    padding: 80px 48px 60px;
+    background: linear-gradient(135deg, var(--bg2) 0%, var(--bg) 100%);
+    border-bottom: 1px solid var(--border);
+    position: relative; overflow: hidden;
+  }
+  #hero::before {
+    content: '';
+    position: absolute; top: -80px; right: -80px;
+    width: 400px; height: 400px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(124,58,237,0.15) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-tag {
+    display: inline-block; padding: 4px 12px; border-radius: 20px;
+    background: rgba(124,58,237,0.15); border: 1px solid rgba(124,58,237,0.4);
+    color: var(--accent2); font-size: 0.78rem; font-weight: 600; margin-bottom: 16px;
+  }
+  #hero h1 {
+    font-size: clamp(2rem, 5vw, 3.2rem); font-weight: 900; line-height: 1.15;
+    margin-bottom: 16px;
+  }
+  #hero h1 em { font-style: normal; color: var(--accent2); }
+  #hero p { color: var(--text2); font-size: 1.05rem; max-width: 560px; }
+  .hero-stats {
+    display: flex; gap: 32px; margin-top: 32px; flex-wrap: wrap;
+  }
+  .stat { text-align: center; }
+  .stat-n { font-size: 2rem; font-weight: 900; color: var(--accent2); }
+  .stat-l { font-size: 0.75rem; color: var(--text2); }
+
+  /* ─── SECTIONS ─── */
+  .section { padding: 56px 48px; border-bottom: 1px solid var(--border); }
+  .section-title {
+    font-size: 1.6rem; font-weight: 800; margin-bottom: 8px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .section-title .icon { font-size: 1.4rem; }
+  .section-sub { color: var(--text2); margin-bottom: 32px; font-size: 0.95rem; }
+
+  /* ─── INTRO CARDS ─── */
+  .intro-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px,1fr)); gap: 16px; }
+  .intro-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 20px; transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .intro-card:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
+  .intro-card .ic { font-size: 2rem; margin-bottom: 10px; }
+  .intro-card h3 { font-size: 0.95rem; font-weight: 700; margin-bottom: 6px; }
+  .intro-card p { font-size: 0.82rem; color: var(--text2); }
+
+  /* ─── TOOL CARDS ─── */
+  #tool-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
+  .tool-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+    overflow: hidden; transition: transform 0.2s, box-shadow 0.2s;
+    display: flex; flex-direction: column;
+  }
+  .tool-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+  .tool-card.hidden { display: none; }
+  .tool-header {
+    padding: 20px 20px 12px;
+    display: flex; align-items: center; gap: 14px;
+  }
+  .tool-emoji { font-size: 2.4rem; line-height: 1; }
+  .tool-name { font-size: 1.15rem; font-weight: 800; }
+  .tool-maker { font-size: 0.75rem; color: var(--text2); }
+  .tool-tags { display: flex; gap: 6px; flex-wrap: wrap; padding: 0 20px 12px; }
+  .tag {
+    padding: 3px 8px; border-radius: 20px; font-size: 0.7rem; font-weight: 600;
+  }
+  .tag-free { background: rgba(16,185,129,0.15); color: var(--green); }
+  .tag-freemium { background: rgba(245,158,11,0.15); color: var(--gold); }
+  .tag-paid { background: rgba(239,68,68,0.15); color: var(--red); }
+  .tag-text { background: rgba(59,130,246,0.15); color: var(--blue); }
+  .tag-image { background: rgba(168,85,247,0.15); color: var(--accent2); }
+  .tag-code { background: rgba(16,185,129,0.15); color: var(--green); }
+  .tag-search { background: rgba(245,158,11,0.15); color: var(--gold); }
+  .tool-desc { padding: 0 20px 14px; font-size: 0.85rem; color: var(--text2); }
+  .tool-scores { padding: 0 20px 16px; display: flex; flex-direction: column; gap: 7px; }
+  .score-row { display: flex; align-items: center; gap: 8px; font-size: 0.75rem; }
+  .score-label { width: 110px; color: var(--text2); flex-shrink: 0; }
+  .score-bar { flex: 1; height: 6px; background: var(--bg3); border-radius: 3px; overflow: hidden; }
+  .score-fill {
+    height: 100%; border-radius: 3px;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    width: 0%; transition: width 1s cubic-bezier(.4,0,.2,1);
+  }
+  .score-val { width: 24px; text-align: right; color: var(--text2); }
+  .tool-footer {
+    margin-top: auto; padding: 12px 20px;
+    background: var(--bg3); border-top: 1px solid var(--border);
+    display: flex; gap: 8px; flex-wrap: wrap; align-items: center;
+  }
+  .level-badge {
+    padding: 3px 10px; border-radius: 20px; font-size: 0.72rem; font-weight: 700;
+  }
+  .level-easy { background: rgba(16,185,129,0.15); color: var(--green); }
+  .level-medium { background: rgba(245,158,11,0.15); color: var(--gold); }
+  .level-hard { background: rgba(239,68,68,0.15); color: var(--red); }
+
+  /* ─── ACCORDION ─── */
+  .accordion { border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; margin-bottom: 12px; }
+  .acc-header {
+    padding: 16px 20px; cursor: pointer; display: flex; justify-content: space-between; align-items: center;
+    background: var(--card); font-weight: 700; font-size: 0.95rem;
+    user-select: none; transition: background 0.2s;
+  }
+  .acc-header:hover { background: var(--bg3); }
+  .acc-arrow { transition: transform 0.3s; }
+  .accordion.open .acc-arrow { transform: rotate(180deg); }
+  .acc-body { display: none; padding: 16px 20px; background: var(--bg2); }
+  .accordion.open .acc-body { display: block; }
+  .acc-body p { font-size: 0.88rem; color: var(--text2); margin-bottom: 10px; }
+  .acc-body ul { padding-left: 18px; }
+  .acc-body li { font-size: 0.85rem; color: var(--text2); margin-bottom: 6px; }
+  .acc-body strong { color: var(--text); }
+
+  /* ─── TABLES ─── */
+  .table-wrap { overflow-x: auto; border-radius: var(--radius); border: 1px solid var(--border); margin-bottom: 24px; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.83rem; }
+  th {
+    padding: 12px 14px; text-align: left; background: var(--bg3);
+    font-size: 0.75rem; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.05em; color: var(--text2); cursor: pointer;
+    user-select: none; white-space: nowrap;
+  }
+  th:hover { color: var(--text); }
+  td { padding: 11px 14px; border-top: 1px solid var(--border); vertical-align: middle; }
+  tr:hover td { background: var(--bg3); }
+  .star { color: var(--gold); }
+  .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+  .dot-g { background: var(--green); }
+  .dot-y { background: var(--gold); }
+  .dot-r { background: var(--red); }
+
+  /* ─── RANKINGS ─── */
+  .rank-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+  .rank-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px;
+  }
+  .rank-card h3 { font-size: 0.85rem; color: var(--text2); margin-bottom: 12px; text-transform: uppercase; letter-spacing: 0.05em; }
+  .rank-item { display: flex; align-items: center; gap: 10px; padding: 6px 0; border-bottom: 1px solid var(--border); }
+  .rank-item:last-child { border-bottom: none; }
+  .rank-num { width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.72rem; font-weight: 800; flex-shrink: 0; }
+  .rank-1 { background: var(--gold); color: #000; }
+  .rank-2 { background: #94A3B8; color: #000; }
+  .rank-3 { background: #CD7F32; color: #fff; }
+  .rank-other { background: var(--bg3); color: var(--text2); }
+  .rank-name { font-size: 0.87rem; font-weight: 600; }
+  .rank-why { font-size: 0.75rem; color: var(--text2); }
+
+  /* ─── INFO BOXES ─── */
+  .box { border-radius: var(--radius); padding: 16px 20px; margin: 16px 0; }
+  .box-blue { background: rgba(59,130,246,0.08); border: 1px solid rgba(59,130,246,0.3); }
+  .box-green { background: rgba(16,185,129,0.08); border: 1px solid rgba(16,185,129,0.3); }
+  .box-gold { background: rgba(245,158,11,0.08); border: 1px solid rgba(245,158,11,0.3); }
+  .box-red { background: rgba(239,68,68,0.08); border: 1px solid rgba(239,68,68,0.3); }
+  .box-title { font-weight: 700; font-size: 0.85rem; margin-bottom: 6px; }
+  .box-blue .box-title { color: var(--blue); }
+  .box-green .box-title { color: var(--green); }
+  .box-gold .box-title { color: var(--gold); }
+  .box-red .box-title { color: var(--red); }
+  .box p, .box li { font-size: 0.85rem; color: var(--text2); }
+  .box ul { padding-left: 16px; }
+
+  /* ─── GLOSSARY ─── */
+  .gloss-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px,1fr)); gap: 12px; }
+  .gloss-item { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 14px 16px; }
+  .gloss-term { font-weight: 700; font-size: 0.9rem; color: var(--accent2); margin-bottom: 4px; }
+  .gloss-def { font-size: 0.8rem; color: var(--text2); }
+
+  /* ─── CHART ─── */
+  .chart-wrap { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; }
+  .chart-title { font-size: 0.85rem; font-weight: 700; color: var(--text2); margin-bottom: 16px; }
+  .bar-chart { display: flex; flex-direction: column; gap: 10px; }
+  .bc-row { display: flex; align-items: center; gap: 10px; }
+  .bc-label { width: 130px; font-size: 0.8rem; text-align: right; flex-shrink: 0; color: var(--text2); }
+  .bc-bar { flex: 1; height: 24px; background: var(--bg3); border-radius: 4px; overflow: hidden; position: relative; }
+  .bc-fill {
+    height: 100%; border-radius: 4px;
+    display: flex; align-items: center; padding-left: 8px;
+    font-size: 0.72rem; font-weight: 700; color: #fff;
+    width: 0%; transition: width 1.2s cubic-bezier(.4,0,.2,1);
+  }
+
+  /* ─── MOBILE ─── */
+  #menu-btn {
+    display: none; position: fixed; top: 12px; left: 12px; z-index: 200;
+    width: 40px; height: 40px; border-radius: 8px;
+    background: var(--bg2); border: 1px solid var(--border);
+    color: var(--text); font-size: 1.2rem; cursor: pointer;
+    align-items: center; justify-content: center;
+  }
+  #overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 99; }
+
+  @media (max-width: 768px) {
+    #main { margin-left: 0; }
+    #sidenav { transform: translateX(-100%); }
+    #sidenav.open { transform: translateX(0); }
+    #menu-btn { display: flex; }
+    #overlay.show { display: block; }
+    .section { padding: 40px 20px; }
+    #hero { padding: 60px 20px 40px; }
+    .hero-stats { gap: 20px; }
+  }
+
+  /* ─── ANIMATIONS ─── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .fadeup { animation: fadeUp 0.5s ease both; }
+
+  /* ─── FOOTER ─── */
+  #footer {
+    padding: 32px 48px; text-align: center; font-size: 0.8rem; color: var(--text2);
+    border-top: 1px solid var(--border);
+  }
+</style>
+</head>
+<body>
+
+<button id="menu-btn" aria-label="Menu">☰</button>
+<div id="overlay"></div>
+
+<!-- SIDEBAR NAV -->
+<nav id="sidenav">
+  <div class="nav-logo">⚡ IA 2025<span>Guide pour Collégiens</span></div>
+  <input type="text" id="search-box" placeholder="🔍 Rechercher un outil…" autocomplete="off">
+  <div class="nav-section">
+    <div class="nav-label">📖 Introduction</div>
+    <a href="#intro" class="nav-link">Qu'est-ce que l'IA ?</a>
+    <a href="#categories" class="nav-link">Catégories d'outils</a>
+  </div>
+  <div class="nav-section">
+    <div class="nav-label">🤖 Les Outils</div>
+    <a href="#outils" class="nav-link">Toutes les IA</a>
+    <a href="#chatgpt" class="nav-link">ChatGPT</a>
+    <a href="#gemini" class="nav-link">Gemini</a>
+    <a href="#claude" class="nav-link">Claude</a>
+    <a href="#copilot" class="nav-link">Copilot</a>
+    <a href="#perplexity" class="nav-link">Perplexity</a>
+    <a href="#grok" class="nav-link">Grok</a>
+    <a href="#midjourney" class="nav-link">Midjourney</a>
+    <a href="#stablediff" class="nav-link">Stable Diffusion</a>
+    <a href="#dalle" class="nav-link">DALL·E</a>
+  </div>
+  <div class="nav-section">
+    <div class="nav-label">📊 Comparaison</div>
+    <a href="#tableaux" class="nav-link">Tableaux comparatifs</a>
+    <a href="#graphiques" class="nav-link">Graphiques</a>
+    <a href="#classements" class="nav-link">Classements</a>
+  </div>
+  <div class="nav-section">
+    <div class="nav-label">📚 Pédagogie</div>
+    <a href="#analyse" class="nav-link">Analyse approfondie</a>
+    <a href="#risques" class="nav-link">Risques & Précautions</a>
+    <a href="#glossaire" class="nav-link">Glossaire</a>
+    <a href="#conclusion" class="nav-link">Conclusion</a>
+  </div>
+  <div class="nav-footer">
+    <button id="theme-btn">☀️ Mode clair</button>
+  </div>
+</nav>
+
+<!-- MAIN CONTENT -->
+<main id="main">
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-tag">✨ Guide 2025 • Pour les 11-15 ans</div>
+    <h1>Les meilleurs outils d'<em>Intelligence Artificielle</em> — comparés pour toi</h1>
+    <p>Tout ce que tu dois savoir sur les IA qui révolutionnent le monde en 2025, expliqué simplement.</p>
+    <div class="hero-stats">
+      <div class="stat"><div class="stat-n">9</div><div class="stat-l">Outils comparés</div></div>
+      <div class="stat"><div class="stat-n">6</div><div class="stat-l">Classements</div></div>
+      <div class="stat"><div class="stat-n">100%</div><div class="stat-l">Gratuit à lire</div></div>
+    </div>
+  </section>
+
+  <!-- INTRODUCTION -->
+  <section class="section" id="intro">
+    <h2 class="section-title"><span class="icon">🧠</span> Qu'est-ce que l'Intelligence Artificielle ?</h2>
+    <p class="section-sub">Une explication simple pour bien démarrer</p>
+
+    <p style="margin-bottom:16px;font-size:0.95rem;">
+      L'<strong>Intelligence Artificielle (IA)</strong> est un programme informatique capable d'apprendre et de résoudre des problèmes comme un être humain le ferait. Imagine un robot très intelligent qui a lu des milliards de livres et peut répondre à toutes tes questions, écrire des textes, créer des images ou même coder des applications.
+    </p>
+
+    <div class="box box-blue" style="margin-bottom:20px;">
+      <div class="box-title">📌 À retenir</div>
+      <p>Une IA n'est pas vivante et ne pense pas vraiment. Elle reconnaît des <strong>patterns</strong> (des modèles) dans des données pour produire des réponses. C'est comme un très bon copier-coller intelligent !</p>
+    </div>
+
+    <div class="intro-grid">
+      <div class="intro-card">
+        <div class="ic">📝</div>
+        <h3>IA de texte</h3>
+        <p>Écrit des textes, répond à des questions, traduit des langues, aide à coder.</p>
+      </div>
+      <div class="intro-card">
+        <div class="ic">🎨</div>
+        <h3>IA d'images</h3>
+        <p>Crée des illustrations à partir de descriptions écrites. Comme un artiste numérique automatique.</p>
+      </div>
+      <div class="intro-card">
+        <div class="ic">🔊</div>
+        <h3>IA de son</h3>
+        <p>Génère de la musique, clone des voix, transcrit des conversations.</p>
+      </div>
+      <div class="intro-card">
+        <div class="ic">🎬</div>
+        <h3>IA de vidéo</h3>
+        <p>Crée des vidéos, anime des personnages, génère des effets spéciaux.</p>
+      </div>
+    </div>
+
+    <div class="box box-green" style="margin-top:20px;">
+      <div class="box-title">💡 Exemple du quotidien</div>
+      <p>Quand tu utilises la correction automatique sur ton téléphone, c'est déjà de l'IA ! Les outils de 2025 sont bien plus puissants : tu peux leur demander d'expliquer un cours de maths, d'écrire une histoire, ou de créer une affiche pour l'école.</p>
+    </div>
+
+    <h3 style="margin:28px 0 12px;font-size:1.1rem;" id="categories">🗂️ Pourquoi comparer les outils ?</h3>
+    <p style="font-size:0.9rem;color:var(--text2);margin-bottom:12px;">Il existe des dizaines d'outils IA différents. Certains sont gratuits, d'autres payants. Certains sont excellents pour les devoirs, d'autres pour créer des images. Ce guide t'aide à choisir le bon outil selon ton besoin !</p>
+  </section>
+
+  <!-- OUTILS -->
+  <section class="section" id="outils">
+    <h2 class="section-title"><span class="icon">🤖</span> Les 9 Outils IA Comparés</h2>
+    <p class="section-sub">Clique sur une carte pour voir les détails • Utilise la recherche pour filtrer</p>
+
+    <div id="tool-grid">
+
+      <!-- ChatGPT -->
+      <div class="tool-card" id="chatgpt" data-name="chatgpt openai texte code">
+        <div class="tool-header">
+          <div class="tool-emoji">💬</div>
+          <div><div class="tool-name">ChatGPT</div><div class="tool-maker">par OpenAI</div></div>
+        </div>
+        <div class="tool-tags">
+          <span class="tag tag-freemium">Freemium</span>
+          <span class="tag tag-text">Texte</span>
+          <span class="tag tag-code">Code</span>
+          <span class="tag tag-image">Images</span>
+        </div>
+        <div class="tool-desc">Le pionnier des assistants IA. ChatGPT peut répondre à presque toutes tes questions, écrire des histoires, corriger tes devoirs et même créer des images.</div>
+        <div class="tool-scores">
+          <div class="score-row"><span class="score-label">Qualité réponses</span><div class="score-bar"><div class="score-fill" data-w="92"></div></div><span class="score-val">92</span></div>
+          <div class="score-row"><span class="score-label">Création texte</span><div class="score-bar"><div class="score-fill" data-w="95"></div></div><span class="score-val">95</span></div>
+          <div class="score-row"><span class="score-label">Génération code</span><div class="score-bar"><div class="score-fill" data-w="90"></div></div><span class="score-val">90</span></div>
+          <div class="score-row"><span class="score-label">Création images</span><div class="score-bar"><div class="score-fill" data-w="75"></div></div><span class="score-val">75</span></div>
+          <div class="score-row"><span class="score-label">Facilité d'usage</span><div class="score-bar"><div class="score-fill" data-w="88"></div></div><span class="score-val">88</span></div>
+        </div>
+        <div class="tool-footer">
+          <span class="level-badge level-easy">👶 Facile</span>
+          <span style="font-size:0.75rem;color:var(--text2);">Gratuit / 20€/mois Pro</span>
+        </div>
+      </div>
+
+      <!-- Gemini -->
+      <div class="tool-card" id="gemini" data-name="gemini google texte search">
+        <div class="tool-header">
+          <div class="tool-emoji">✨</div>
+          <div><div class="tool-name">Gemini</div><div class="tool-maker">par Google</div></div>
+        </div>
+        <div class="tool-tags">
+          <span class="tag tag-freemium">Freemium</span>
+          <span class="tag tag-text">Texte</span>
+          <span class="tag tag-search">Recherche</span>
+        </div>
+        <div class="tool-desc">L'IA de Google, intégrée à toute la suite Google (Docs, Gmail, YouTube). Excellente pour rechercher des informations récentes sur le web.</div>
+        <div class="tool-scores">
+          <div class="score-row"><span class="score-label">Qualité réponses</span><div class="score-bar"><div class="score-fill" data-w="89"></div></div><span class="score-val">89</span></div>
+          <div class="score-row"><span class="score-label">Création texte</span><div class="score-bar"><div class="score-fill" data-w="85"></div></div><span class="score-val">85</span></div>
+          <div class="score-row"><span class="score-label">Génération code</span><div class="score-bar"><div class="score-fill" data-w="85"></div></div><span class="score-val">85</span></div>
+          <div class="score-row"><span class="score-label">Recherche web</span><div class="score-bar"><div class="score-fill" data-w="95"></div></div><span class="score-val">95</span></div>
+          <div class="score-row"><span class="score-label">Facilité d'usage</span><div class="score-bar"><div class="score-fill" data-w="90"></div></div><span class="score-val">90</span></div>
+        </div>
+        <div class="tool-footer">
+          <span class="level-badge level-easy">👶 Facile</span>
+          <span style="font-size:0.75rem;color:var(--text2);">Gratuit / 22€/mois Pro</span>
+        </div>
+      </div>
+
+      <!-- Claude -->
+      <div class="tool-card" id="claude" data-name="claude anthropic texte analyse">
+        <div class="tool-header">
+          <div class="tool-emoji">🎭</div>
+          <div><div class="tool-name">Claude</div><div class="tool-maker">par Anthropic</div></div>
+        </div>
+        <div class="tool-tags">
+          <span class="tag tag-freemium">Freemium</span>
+          <span class="tag tag-text">Texte</span>
+          <span class="tag tag-code">Code</span>
+        </div>
+        <div class="tool-desc">Claude est connu pour ses réponses longues, précises et nuancées. Il excelle dans l'analyse de documents et l'explication claire. Très apprécié pour la rédaction.</div>
+        <div class="tool-scores">
+          <div class="score-row"><span class="score-label">Qualité réponses</span><div class="score-bar"><div class="score-fill" data-w="94"></div></div><span class="score-val">94</span></div>
+          <div class="score-row"><span class="score-label">Création texte</span><div class="score-bar"><div class="score-fill" data-w="96"></div></div><span class="score-val">96</span></div>
+          <div class="score-row"><span class="score-label">Analyse documents</span><div class="score-bar"><div class="score-fill" data-w="95"></div></div><span class="score-val">95</span></div>
+          <div class="score-row"><span class="score-label">Génération code</span><div class="score-bar"><div class="score-fill" data-w="88"></div></div><span class="score-val">88</span></div>
+          <div class="score-row"><span class="score-label">Facilité d'usage</span><div class="score-bar"><div class="score-fill" data-w="85"></div></div><span class="score-val">85</span></div>
+        </div>
+        <div class="tool-footer">
+          <span class="level-badge level-easy">👶 Facile</span>
+          <span style="font-size:0.75rem;color:var(--text2);">Gratuit / 20€/mois Pro</span>
+        </div>
+      </div>
+
+      <!-- Copilot -->
+      <div class="tool-card" id="copilot" data-name="copilot microsoft windows office">
+        <div class="tool-header">
+          <div class="tool-emoji">🪟</div>
+          <div><div class="tool-name">Microsoft Copilot</div><div class="tool-maker">par Microsoft</div></div>
+        </div>
+        <div class="tool-tags">
+          <span class="tag tag-free">Gratuit</span>
+          <span class="tag tag-text">Texte</span>
+          <span class="tag tag-image">Images</span>
+          <span class="tag tag-search">Recherche</span>
+        </div>
+        <div class="tool-desc">Intégré à Windows et Microsoft 365, Copilot est parfait si tu utilises Word, Excel ou Teams. Il peut créer des images gratuitement grâce à DALL·E.</div>
+        <div class="tool-scores">
+          <div class="score-row"><span class="score-label">Qualité réponses</span><div class="score-bar"><div class="score-fill" data-w="82"></div></div><span class="score-val">82</span></div>
+          <div class="score-row"><span class="score-label">Création texte</span><div class="score-bar"><div class="score-fill" data-w="80"></div></div><span class="score-val">80</span></div>
+          <div class="score-row"><span class="score-label">Création images</span><div class="score-bar"><div class="score-fill" data-w="78"></div></div><span class="score-val">78</span></div>
+          <div class="score-row"><span class="score-label">Intégration Office</span><div class="score-bar"><div class="score-fill" data-w="97"></div></div><span class="score-val">97</span></div>
+          <div class="score-row"><span class="score-label">Facilité d'usage</span><div class="score-bar"><div class="score-fill" data-w="87"></div></div><span class="score-val">87</span></div>
+        </div>
+        <div class="tool-footer">
+          <span class="level-badge level-easy">👶 Facile</span>
+          <span style="font-size:0.75rem;color:var(--text2);">Gratuit inclus dans Windows</span>
+        </div>
+      </div>
+
+      <!-- Perplexity -->
+      <div class="tool-card" id="perplexity" data-name="perplexity recherche web sources">
+        <div class="tool-header">
+          <div class="tool-emoji">🔍</div>
+          <div><div class="tool-name">Perplexity</div><div class="tool-maker">par Perplexity AI</div></div>
+        </div>
+        <div class="tool-tags">
+          <span class="tag tag-freemium">Freemium</span>
+          <span class="tag tag-search">Recherche</span>
+          <span class="tag tag-text">Texte</span>
+        </div>
+        <div class="tool-desc">Le "Google intelligent" : Perplexity cherche sur internet en temps réel et te donne des réponses sourcées. Parfait pour faire des recherches pour un exposé.</div>
+        <div class="tool-scores">
+          <div class="score-row"><span class="score-label">Recherche web</span><div class="score-bar"><div class="score-fill" data-w="98"></div></div><span class="score-val">98</span></div>
+          <div class="score-row"><span class="score-label">Sources citées</span><div class="score-bar"><div class="score-fill" data-w="96"></div></div><span class="score-val">96</span></div>
+          <div class="score-row"><span class="score-label">Qualité réponses</span><div class="score-bar"><div class="score-fill" data-w="85"></div></div><span class="score-val">85</span></div>
+          <div class="score-row"><span class="score-label">Création texte</span><div class="score-bar"><div class="score-fill" data-w="70"></div></div><span class="score-val">70</span></div>
+          <div class="score-row"><span class="score-label">Facilité d'usage</span><div class="score-bar"><div class="score-fill" data-w="88"></div></div><span class="score-val">88</span></div>
+        </div>
+        <div class="tool-footer">
+          <span class="level-badge level-easy">👶 Facile</span>
+          <span style="font-size:0.75rem;color:var(--text2);">Gratuit / 20€/mois Pro</span>
+        </div>
+      </div>
+
+      <!-- Grok -->
+      <div class="tool-card" id="grok" data-name="grok xai twitter x elon musk">
+        <div class="tool-header">
+          <div class="tool-emoji">🚀</div>
+          <div><div class="tool-name">Grok</div><div class="tool-maker">par xAI (Elon Musk)</div></div>
+        </div>
+        <div class="tool-tags">
+          <span class="tag tag-freemium">Freemium</span>
+          <span class="tag tag-text">Texte</span>
+          <span class="tag tag-search">Recherche</span>
+        </div>
+        <div class="tool-desc">L'IA d'Elon Musk, intégrée à X (ex-Twitter). Grok a accès aux tweets en temps réel et a un style parfois humoristique. Bon pour l'actualité.</div>
+        <div class="tool-scores">
+          <div class="score-row"><span class="score-label">Qualité réponses</span><div class="score-bar"><div class="score-fill" data-w="83"></div></div><span class="score-val">83</span></div>
+          <div class="score-row"><span class="score-label">Création texte</span><div class="score-bar"><div class="score-fill" data-w="82"></div></div><span class="score-val">82</span></div>
+          <div class="score-row"><span class="score-label">Actualité / Tweets</span><div class="score-bar"><div class="score-fill" data-w="90"></div></div><span class="score-val">90</span></div>
+          <div class="score-row"><span class="score-label">Génération code</span><div class="score-bar"><div class="score-fill" data-w="80"></div></div><span class="score-val">80</span></div>
+          <div class="score-row"><span class="score-label">Facilité d'usage</span><div class="score-bar"><div class="score-fill" data-w="80"></div></div><span class="score-val">80</span></div>
+        </div>
+        <div class="tool-footer">
+          <span class="level-badge level-medium">🎓 Intermédiaire</span>
+          <span style="font-size:0.75rem;color:var(--text2);">Via X Premium</span>
+        </div>
+      </div>
+
+      <!-- Midjourney -->
+      <div class="tool-card" id="midjourney" data-name="midjourney images art illustration discord">
+        <div class="tool-header">
+          <div class="tool-emoji">🎨</div>
+          <div><div class="tool-name">Midjourney</div><div class="tool-maker">par Midjourney Inc.</div></div>
+        </div>
+        <div class="tool-tags">
+          <span class="tag tag-paid">Payant</span>
+          <span class="tag tag-image">Images</span>
+        </div>
+        <div class="tool-desc">Le roi de la création d'images IA. Midjourney produit des illustrations d'une qualité artistique incroyable. Il s'utilise via Discord ou le site web.</div>
+        <div class="tool-scores">
+          <div class="score-row"><span class="score-label">Qualité images</span><div class="score-bar"><div class="score-fill" data-w="98"></div></div><span class="score-val">98</span></div>
+          <div class="score-row"><span class="score-label">Style artistique</span><div class="score-bar"><div class="score-fill" data-w="97"></div></div><span class="score-val">97</span></div>
+          <div class="score-row"><span class="score-label">Variété de styles</span><div class="score-bar"><div class="score-fill" data-w="95"></div></div><span class="score-val">95</span></div>
+          <div class="score-row"><span class="score-label">Facilité d'usage</span><div class="score-bar"><div class="score-fill" data-w="55"></div></div><span class="score-val">55</span></div>
+          <div class="score-row"><span class="score-label">Rapport qualité/prix</span><div class="score-bar"><div class="score-fill" data-w="70"></div></div><span class="score-val">70</span></div>
+        </div>
+        <div class="tool-footer">
+          <span class="level-badge level-hard">🔥 Avancé</span>
+          <span style="font-size:0.75rem;color:var(--text2);">10-60$/mois</span>
+        </div>
+      </div>
+
+      <!-- Stable Diffusion -->
+      <div class="tool-card" id="stablediff" data-name="stable diffusion images open source gratuit local">
+        <div class="tool-header">
+          <div class="tool-emoji">🌊</div>
+          <div><div class="tool-name">Stable Diffusion</div><div class="tool-maker">par Stability AI</div></div>
+        </div>
+        <div class="tool-tags">
+          <span class="tag tag-free">Gratuit</span>
+          <span class="tag tag-image">Images</span>
+        </div>
+        <div class="tool-desc">Un outil de création d'images open source (gratuit et libre). Tu peux l'installer sur ton ordinateur et créer des images illimitées. Nécessite un PC puissant.</div>
+        <div class="tool-scores">
+          <div class="score-row"><span class="score-label">Qualité images</span><div class="score-bar"><div class="score-fill" data-w="85"></div></div><span class="score-val">85</span></div>
+          <div class="score-row"><span class="score-label">Personnalisation</span><div class="score-bar"><div class="score-fill" data-w="97"></div></div><span class="score-val">97</span></div>
+          <div class="score-row"><span class="score-label">Coût</span><div class="score-bar"><div class="score-fill" data-w="100"></div></div><span class="score-val">100</span></div>
+          <div class="score-row"><span class="score-label">Facilité d'usage</span><div class="score-bar"><div class="score-fill" data-w="30"></div></div><span class="score-val">30</span></div>
+          <div class="score-row"><span class="score-label">Pour collégiens</span><div class="score-bar"><div class="score-fill" data-w="35"></div></div><span class="score-val">35</span></div>
+        </div>
+        <div class="tool-footer">
+          <span class="level-badge level-hard">🔥 Expert</span>
+          <span style="font-size:0.75rem;color:var(--text2);">Gratuit (open source)</span>
+        </div>
+      </div>
+
+      <!-- DALL·E -->
+      <div class="tool-card" id="dalle" data-name="dalle openai images chatgpt">
+        <div class="tool-header">
+          <div class="tool-emoji">🖼️</div>
+          <div><div class="tool-name">DALL·E</div><div class="tool-maker">par OpenAI</div></div>
+        </div>
+        <div class="tool-tags">
+          <span class="tag tag-freemium">Freemium</span>
+          <span class="tag tag-image">Images</span>
+        </div>
+        <div class="tool-desc">Le générateur d'images d'OpenAI, intégré à ChatGPT. Tu décris ce que tu veux en français et il crée l'image. Simple et intuitif, parfait pour débuter.</div>
+        <div class="tool-scores">
+          <div class="score-row"><span class="score-label">Qualité images</span><div class="score-bar"><div class="score-fill" data-w="82"></div></div><span class="score-val">82</span></div>
+          <div class="score-row"><span class="score-label">Facilité d'usage</span><div class="score-bar"><div class="score-fill" data-w="95"></div></div><span class="score-val">95</span></div>
+          <div class="score-row"><span class="score-label">Intégration ChatGPT</span><div class="score-bar"><div class="score-fill" data-w="98"></div></div><span class="score-val">98</span></div>
+          <div class="score-row"><span class="score-label">Style réaliste</span><div class="score-bar"><div class="score-fill" data-w="80"></div></div><span class="score-val">80</span></div>
+          <div class="score-row"><span class="score-label">Pour collégiens</span><div class="score-bar"><div class="score-fill" data-w="88"></div></div><span class="score-val">88</span></div>
+        </div>
+        <div class="tool-footer">
+          <span class="level-badge level-easy">👶 Facile</span>
+          <span style="font-size:0.75rem;color:var(--text2);">Via ChatGPT (limité gratuit)</span>
+        </div>
+      </div>
+
+    </div><!-- end tool-grid -->
+  </section>
+
+  <!-- TABLEAUX -->
+  <section class="section" id="tableaux">
+    <h2 class="section-title"><span class="icon">📊</span> Tableaux Comparatifs</h2>
+    <p class="section-sub">Clique sur les en-têtes pour trier les colonnes</p>
+
+    <h3 style="margin-bottom:12px;font-size:1rem;">🌐 Comparaison Générale</h3>
+    <div class="table-wrap">
+      <table id="tbl-general">
+        <thead><tr>
+          <th onclick="sortTable('tbl-general',0)">Outil ▲</th>
+          <th onclick="sortTable('tbl-general',1)">Entreprise</th>
+          <th onclick="sortTable('tbl-general',2)">Type principal</th>
+          <th onclick="sortTable('tbl-general',3)">Prix</th>
+          <th onclick="sortTable('tbl-general',4)">Note /100</th>
+          <th onclick="sortTable('tbl-general',5)">Âge minimum</th>
+        </tr></thead>
+        <tbody>
+          <tr><td>💬 ChatGPT</td><td>OpenAI</td><td>Texte & Images</td><td><span class="tag tag-freemium">Freemium</span></td><td><span class="star">★</span> 92</td><td>13 ans</td></tr>
+          <tr><td>✨ Gemini</td><td>Google</td><td>Texte & Recherche</td><td><span class="tag tag-freemium">Freemium</span></td><td><span class="star">★</span> 89</td><td>13 ans</td></tr>
+          <tr><td>🎭 Claude</td><td>Anthropic</td><td>Texte & Analyse</td><td><span class="tag tag-freemium">Freemium</span></td><td><span class="star">★</span> 94</td><td>13 ans</td></tr>
+          <tr><td>🪟 Copilot</td><td>Microsoft</td><td>Polyvalent</td><td><span class="tag tag-free">Gratuit</span></td><td><span class="star">★</span> 82</td><td>13 ans</td></tr>
+          <tr><td>🔍 Perplexity</td><td>Perplexity AI</td><td>Recherche web</td><td><span class="tag tag-freemium">Freemium</span></td><td><span class="star">★</span> 88</td><td>13 ans</td></tr>
+          <tr><td>🚀 Grok</td><td>xAI</td><td>Texte & Actualité</td><td><span class="tag tag-paid">Payant</span></td><td><span class="star">★</span> 83</td><td>13 ans</td></tr>
+          <tr><td>🎨 Midjourney</td><td>Midjourney Inc.</td><td>Images</td><td><span class="tag tag-paid">Payant</span></td><td><span class="star">★</span> 96</td><td>13 ans</td></tr>
+          <tr><td>🌊 Stable Diffusion</td><td>Stability AI</td><td>Images (open source)</td><td><span class="tag tag-free">Gratuit</span></td><td><span class="star">★</span> 82</td><td>Tous</td></tr>
+          <tr><td>🖼️ DALL·E</td><td>OpenAI</td><td>Images</td><td><span class="tag tag-freemium">Freemium</span></td><td><span class="star">★</span> 85</td><td>13 ans</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 style="margin:24px 0 12px;font-size:1rem;">📚 Fonctionnalités Détaillées</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr>
+          <th>Outil</th>
+          <th>Texte</th>
+          <th>Images</th>
+          <th>Code</th>
+          <th>Recherche web</th>
+          <th>Analyse docs</th>
+          <th>Traduction</th>
+          <th>Multimodal</th>
+        </tr></thead>
+        <tbody>
+          <tr><td>💬 ChatGPT</td><td><span class="dot dot-g"></span> Excellent</td><td><span class="dot dot-y"></span> Bon</td><td><span class="dot dot-g"></span> Excellent</td><td><span class="dot dot-g"></span> Oui</td><td><span class="dot dot-g"></span> Excellent</td><td><span class="dot dot-g"></span> Excellent</td><td><span class="dot dot-g"></span> Oui</td></tr>
+          <tr><td>✨ Gemini</td><td><span class="dot dot-g"></span> Très bon</td><td><span class="dot dot-y"></span> Limité</td><td><span class="dot dot-g"></span> Très bon</td><td><span class="dot dot-g"></span> Natif</td><td><span class="dot dot-g"></span> Très bon</td><td><span class="dot dot-g"></span> Excellent</td><td><span class="dot dot-g"></span> Oui</td></tr>
+          <tr><td>🎭 Claude</td><td><span class="dot dot-g"></span> Excellent</td><td><span class="dot dot-r"></span> Non</td><td><span class="dot dot-g"></span> Très bon</td><td><span class="dot dot-g"></span> Oui</td><td><span class="dot dot-g"></span> Excellent</td><td><span class="dot dot-g"></span> Très bon</td><td><span class="dot dot-y"></span> Partiel</td></tr>
+          <tr><td>🪟 Copilot</td><td><span class="dot dot-g"></span> Très bon</td><td><span class="dot dot-g"></span> Bon (DALL·E)</td><td><span class="dot dot-g"></span> Très bon</td><td><span class="dot dot-g"></span> Oui</td><td><span class="dot dot-y"></span> Bon</td><td><span class="dot dot-g"></span> Très bon</td><td><span class="dot dot-y"></span> Partiel</td></tr>
+          <tr><td>🔍 Perplexity</td><td><span class="dot dot-y"></span> Moyen</td><td><span class="dot dot-r"></span> Non</td><td><span class="dot dot-y"></span> Moyen</td><td><span class="dot dot-g"></span> Excellent</td><td><span class="dot dot-y"></span> Bon</td><td><span class="dot dot-y"></span> Bon</td><td><span class="dot dot-r"></span> Non</td></tr>
+          <tr><td>🚀 Grok</td><td><span class="dot dot-g"></span> Très bon</td><td><span class="dot dot-g"></span> Oui</td><td><span class="dot dot-y"></span> Bon</td><td><span class="dot dot-g"></span> X/Twitter</td><td><span class="dot dot-y"></span> Moyen</td><td><span class="dot dot-y"></span> Bon</td><td><span class="dot dot-y"></span> Partiel</td></tr>
+          <tr><td>🎨 Midjourney</td><td><span class="dot dot-r"></span> Non</td><td><span class="dot dot-g"></span> Excellent</td><td><span class="dot dot-r"></span> Non</td><td><span class="dot dot-r"></span> Non</td><td><span class="dot dot-r"></span> Non</td><td><span class="dot dot-r"></span> Non</td><td><span class="dot dot-r"></span> Non</td></tr>
+          <tr><td>🌊 Stable Diffusion</td><td><span class="dot dot-r"></span> Non</td><td><span class="dot dot-g"></span> Excellent</td><td><span class="dot dot-r"></span> Non</td><td><span class="dot dot-r"></span> Non</td><td><span class="dot dot-r"></span> Non</td><td><span class="dot dot-r"></span> Non</td><td><span class="dot dot-r"></span> Non</td></tr>
+          <tr><td>🖼️ DALL·E</td><td><span class="dot dot-r"></span> Non</td><td><span class="dot dot-g"></span> Très bon</td><td><span class="dot dot-r"></span> Non</td><td><span class="dot dot-r"></span> Non</td><td><span class="dot dot-r"></span> Non</td><td><span class="dot dot-r"></span> Non</td><td><span class="dot dot-r"></span> Non</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 style="margin:24px 0 12px;font-size:1rem;">💰 Comparaison des Prix</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr>
+          <th>Outil</th>
+          <th>Version gratuite</th>
+          <th>Prix abonnement</th>
+          <th>Ce qu'on a en gratuit</th>
+        </tr></thead>
+        <tbody>
+          <tr><td>💬 ChatGPT</td><td>✅ Oui</td><td>20€/mois (Plus)</td><td>GPT-4o limité, 15 images/mois</td></tr>
+          <tr><td>✨ Gemini</td><td>✅ Oui</td><td>22€/mois (Advanced)</td><td>Gemini 1.5 Flash illimité</td></tr>
+          <tr><td>🎭 Claude</td><td>✅ Oui (limité)</td><td>20€/mois (Pro)</td><td>Claude Sonnet, messages limités/jour</td></tr>
+          <tr><td>🪟 Copilot</td><td>✅ Oui (complet)</td><td>Inclus Windows / 365</td><td>Tout en gratuit, illimité</td></tr>
+          <tr><td>🔍 Perplexity</td><td>✅ Oui</td><td>20$/mois (Pro)</td><td>Recherches limitées/jour</td></tr>
+          <tr><td>🚀 Grok</td><td>❌ Non</td><td>Via X Premium (~16€/mois)</td><td>Nécessite abonnement X</td></tr>
+          <tr><td>🎨 Midjourney</td><td>❌ Non</td><td>10-60$/mois</td><td>Aucune version gratuite</td></tr>
+          <tr><td>🌊 Stable Diffusion</td><td>✅ Oui (open source)</td><td>Gratuit</td><td>Tout illimité (si bon PC)</td></tr>
+          <tr><td>🖼️ DALL·E</td><td>✅ Via ChatGPT</td><td>Via ChatGPT Plus</td><td>Quelques images/mois gratuites</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- GRAPHIQUES -->
+  <section class="section" id="graphiques">
+    <h2 class="section-title"><span class="icon">📈</span> Graphiques Comparatifs</h2>
+    <p class="section-sub">Visualise les performances en un coup d'œil</p>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:20px;">
+      <div class="chart-wrap">
+        <div class="chart-title">🏆 Note globale /100</div>
+        <div class="bar-chart" id="chart-global">
+          <div class="bc-row"><span class="bc-label">🎨 Midjourney</span><div class="bc-bar"><div class="bc-fill" data-w="96" style="background:linear-gradient(90deg,#7C3AED,#A855F7)">96</div></div></div>
+          <div class="bc-row"><span class="bc-label">🎭 Claude</span><div class="bc-bar"><div class="bc-fill" data-w="94" style="background:linear-gradient(90deg,#7C3AED,#A855F7)">94</div></div></div>
+          <div class="bc-row"><span class="bc-label">💬 ChatGPT</span><div class="bc-bar"><div class="bc-fill" data-w="92" style="background:linear-gradient(90deg,#7C3AED,#A855F7)">92</div></div></div>
+          <div class="bc-row"><span class="bc-label">✨ Gemini</span><div class="bc-bar"><div class="bc-fill" data-w="89" style="background:linear-gradient(90deg,#7C3AED,#A855F7)">89</div></div></div>
+          <div class="bc-row"><span class="bc-label">🔍 Perplexity</span><div class="bc-bar"><div class="bc-fill" data-w="88" style="background:linear-gradient(90deg,#7C3AED,#A855F7)">88</div></div></div>
+          <div class="bc-row"><span class="bc-label">🖼️ DALL·E</span><div class="bc-bar"><div class="bc-fill" data-w="85" style="background:linear-gradient(90deg,#7C3AED,#A855F7)">85</div></div></div>
+          <div class="bc-row"><span class="bc-label">🚀 Grok</span><div class="bc-bar"><div class="bc-fill" data-w="83" style="background:linear-gradient(90deg,#7C3AED,#A855F7)">83</div></div></div>
+          <div class="bc-row"><span class="bc-label">🪟 Copilot</span><div class="bc-bar"><div class="bc-fill" data-w="82" style="background:linear-gradient(90deg,#7C3AED,#A855F7)">82</div></div></div>
+          <div class="bc-row"><span class="bc-label">🌊 Stable Diff.</span><div class="bc-bar"><div class="bc-fill" data-w="72" style="background:linear-gradient(90deg,#7C3AED,#A855F7)">72</div></div></div>
+        </div>
+      </div>
+      <div class="chart-wrap">
+        <div class="chart-title">📚 Meilleur pour les études /100</div>
+        <div class="bar-chart" id="chart-etudes">
+          <div class="bc-row"><span class="bc-label">🔍 Perplexity</span><div class="bc-bar"><div class="bc-fill" data-w="97" style="background:linear-gradient(90deg,#10B981,#34D399)">97</div></div></div>
+          <div class="bc-row"><span class="bc-label">🎭 Claude</span><div class="bc-bar"><div class="bc-fill" data-w="94" style="background:linear-gradient(90deg,#10B981,#34D399)">94</div></div></div>
+          <div class="bc-row"><span class="bc-label">💬 ChatGPT</span><div class="bc-bar"><div class="bc-fill" data-w="91" style="background:linear-gradient(90deg,#10B981,#34D399)">91</div></div></div>
+          <div class="bc-row"><span class="bc-label">✨ Gemini</span><div class="bc-bar"><div class="bc-fill" data-w="88" style="background:linear-gradient(90deg,#10B981,#34D399)">88</div></div></div>
+          <div class="bc-row"><span class="bc-label">🪟 Copilot</span><div class="bc-bar"><div class="bc-fill" data-w="84" style="background:linear-gradient(90deg,#10B981,#34D399)">84</div></div></div>
+          <div class="bc-row"><span class="bc-label">🚀 Grok</span><div class="bc-bar"><div class="bc-fill" data-w="68" style="background:linear-gradient(90deg,#10B981,#34D399)">68</div></div></div>
+          <div class="bc-row"><span class="bc-label">🎨 Midjourney</span><div class="bc-bar"><div class="bc-fill" data-w="30" style="background:linear-gradient(90deg,#10B981,#34D399)">30</div></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ANALYSE -->
+  <section class="section" id="analyse">
+    <h2 class="section-title"><span class="icon">🔬</span> Analyse Approfondie</h2>
+    <p class="section-sub">Forces, faiblesses et cas d'usage pour chaque outil</p>
+
+    <div class="accordion open" id="acc-chatgpt">
+      <div class="acc-header" onclick="toggleAcc(this)">
+        💬 ChatGPT — Le plus populaire <span class="acc-arrow">▼</span>
+      </div>
+      <div class="acc-body">
+        <p><strong>ChatGPT</strong> est l'IA qui a tout lancé en novembre 2022. Avec plus de 200 millions d'utilisateurs, c'est le couteau suisse de l'IA.</p>
+        <ul>
+          <li><strong>✅ Forces :</strong> très polyvalent, comprend le contexte, gère de longues conversations, crée des images avec DALL·E, peut parcourir le web.</li>
+          <li><strong>❌ Faiblesses :</strong> peut inventer des informations (hallucinations), la version gratuite est limitée, les meilleures fonctions sont payantes.</li>
+          <li><strong>🎯 Idéal pour :</strong> les devoirs de toutes matières, rédiger des textes, apprendre à coder, s'entraîner à des langues étrangères.</li>
+        </ul>
+        <div class="box box-gold" style="margin-top:12px;">
+          <div class="box-title">💡 Exemple collégien</div>
+          <p>Tu peux demander à ChatGPT : "Explique-moi la Révolution française comme si j'avais 13 ans" et il te fera un résumé parfait pour réviser !</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="accordion" id="acc-gemini">
+      <div class="acc-header" onclick="toggleAcc(this)">
+        ✨ Gemini — L'IA de Google <span class="acc-arrow">▼</span>
+      </div>
+      <div class="acc-body">
+        <p><strong>Gemini</strong> est l'IA de Google, anciennement appelée Bard. Son grand avantage : elle est connectée à toute la suite Google.</p>
+        <ul>
+          <li><strong>✅ Forces :</strong> accès à internet en temps réel, intégré à Google Docs/Gmail/YouTube, interface très claire, gratuit et sans inscription.</li>
+          <li><strong>❌ Faiblesses :</strong> moins créatif que ChatGPT pour l'écriture, création d'images limitée, moins précis sur des sujets complexes.</li>
+          <li><strong>🎯 Idéal pour :</strong> faire des recherches récentes, résumer des vidéos YouTube, travailler sur Google Docs, rechercher des actualités.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="accordion" id="acc-claude">
+      <div class="acc-header" onclick="toggleAcc(this)">
+        🎭 Claude — Le plus précis pour les textes <span class="acc-arrow">▼</span>
+      </div>
+      <div class="acc-body">
+        <p><strong>Claude</strong> d'Anthropic est reconnu pour la qualité exceptionnelle de ses réponses textuelles et son sens éthique.</p>
+        <ul>
+          <li><strong>✅ Forces :</strong> réponses très longues et détaillées, excellente analyse de documents PDF, très bon pour expliquer des concepts, moins d'erreurs factuelles.</li>
+          <li><strong>❌ Faiblesses :</strong> ne génère pas d'images, limite de messages assez rapide en gratuit, moins connu donc moins de tutoriels disponibles.</li>
+          <li><strong>🎯 Idéal pour :</strong> dissertations, résumés de livres, analyse de textes littéraires, comprendre des documents complexes.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="accordion" id="acc-copilot">
+      <div class="acc-header" onclick="toggleAcc(this)">
+        🪟 Microsoft Copilot — Le meilleur gratuit polyvalent <span class="acc-arrow">▼</span>
+      </div>
+      <div class="acc-body">
+        <p><strong>Copilot</strong> est intégré directement dans Windows 11 et dans la barre de recherche Bing. C'est le plus accessible sans inscription.</p>
+        <ul>
+          <li><strong>✅ Forces :</strong> complètement gratuit, création d'images illimitée avec DALL·E, intégré à Word/Excel, accès internet natif, disponible sur tous les appareils Windows.</li>
+          <li><strong>❌ Faiblesses :</strong> qualité légèrement inférieure à ChatGPT ou Claude, interface moins intuitive, parfois des réponses trop courtes.</li>
+          <li><strong>🎯 Idéal pour :</strong> créer des images gratuitement, aide rapide pour des devoirs, utilisation via l'école si Microsoft 365 est disponible.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="accordion" id="acc-perplexity">
+      <div class="acc-header" onclick="toggleAcc(this)">
+        🔍 Perplexity — Le champion de la recherche <span class="acc-arrow">▼</span>
+      </div>
+      <div class="acc-body">
+        <p><strong>Perplexity</strong> se distingue en citant ses sources : tu sais toujours d'où vient l'information, comme dans Wikipédia.</p>
+        <ul>
+          <li><strong>✅ Forces :</strong> toujours à jour (cherche sur internet), cite ses sources, interface épurée, idéal pour les exposés scolaires, gratuit.</li>
+          <li><strong>❌ Faiblesses :</strong> moins bon pour la création de textes originaux, pas de génération d'images, moins créatif.</li>
+          <li><strong>🎯 Idéal pour :</strong> faire des recherches pour des exposés, vérifier des informations, comprendre l'actualité.</li>
+        </ul>
+        <div class="box box-green">
+          <div class="box-title">💡 Astuce pour l'école</div>
+          <p>Avec Perplexity, tu peux voir les sources de chaque information. Tu peux donc vérifier et citer tes références dans tes exposés !</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="accordion" id="acc-midjourney">
+      <div class="acc-header" onclick="toggleAcc(this)">
+        🎨 Midjourney — Le maître des images <span class="acc-arrow">▼</span>
+      </div>
+      <div class="acc-body">
+        <p><strong>Midjourney</strong> produit les images IA les plus belles et les plus artistiques. Ses créations ressemblent à des œuvres de vrais artistes.</p>
+        <ul>
+          <li><strong>✅ Forces :</strong> qualité d'image absolument incroyable, énorme variété de styles artistiques, très actif sur la recherche et l'amélioration.</li>
+          <li><strong>❌ Faiblesses :</strong> entièrement payant, s'utilise via Discord (complexe), les "prompts" pour créer des images sont difficiles à maîtriser.</li>
+          <li><strong>🎯 Idéal pour :</strong> créer des illustrations artistiques, des concepts d'art, des affiches, des personnages de jeux.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- RISQUES -->
+  <section class="section" id="risques">
+    <h2 class="section-title"><span class="icon">⚠️</span> Risques & Précautions</h2>
+    <p class="section-sub">Ce que tu dois savoir avant d'utiliser une IA</p>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-bottom:24px;">
+      <div class="box box-red">
+        <div class="box-title">❌ Les "Hallucinations"</div>
+        <ul>
+          <li>Les IA peuvent <strong>inventer des informations</strong> qui semblent vraies.</li>
+          <li>Elles peuvent citer de faux livres, de faux scientifiques, de fausses dates.</li>
+          <li><strong>Solution :</strong> toujours vérifier les informations importantes dans une autre source.</li>
+        </ul>
+      </div>
+      <div class="box box-gold">
+        <div class="box-title">📋 Plagiat et honnêteté</div>
+        <ul>
+          <li>Utiliser une IA pour faire tes devoirs à ta place, c'est du <strong>plagiat</strong>.</li>
+          <li>Les profs peuvent souvent détecter les textes écrits par une IA.</li>
+          <li><strong>Bonne utilisation :</strong> demande à l'IA de t'expliquer, pas de faire à ta place.</li>
+        </ul>
+      </div>
+      <div class="box box-blue">
+        <div class="box-title">🔒 Données personnelles</div>
+        <ul>
+          <li>Ne partage <strong>jamais</strong> ton nom, adresse, numéro de téléphone avec une IA.</li>
+          <li>Tes conversations peuvent être utilisées pour entraîner l'IA.</li>
+          <li><strong>Solution :</strong> utilise les paramètres de confidentialité et désactive l'historique.</li>
+        </ul>
+      </div>
+      <div class="box box-red">
+        <div class="box-title">🧠 Dépendance</div>
+        <ul>
+          <li>Trop utiliser l'IA peut <strong>réduire ta capacité à réfléchir par toi-même</strong>.</li>
+          <li>Ton cerveau a besoin de s'exercer comme un muscle.</li>
+          <li><strong>Règle d'or :</strong> l'IA comme assistant, pas comme remplaçant de ton cerveau.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="box box-green">
+      <div class="box-title">✅ Les bonnes pratiques pour un collégien</div>
+      <ul style="margin-top:6px;">
+        <li>Utilise l'IA pour <strong>comprendre</strong> un cours difficile, pas pour le copier</li>
+        <li>Vérifie toujours les informations dans un livre ou sur un site fiable</li>
+        <li>Demande à un adulte de confiance avant de créer un compte sur un service IA</li>
+        <li>N'entre jamais tes informations personnelles dans un chat IA</li>
+        <li>Utilise l'IA pour t'améliorer, pas pour tricher</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- CLASSEMENTS -->
+  <section class="section" id="classements">
+    <h2 class="section-title"><span class="icon">🏆</span> Classements</h2>
+    <p class="section-sub">Le meilleur outil selon chaque besoin</p>
+
+    <div class="rank-grid">
+      <div class="rank-card">
+        <h3>🥇 Meilleur outil général</h3>
+        <div class="rank-item"><div class="rank-num rank-1">1</div><div><div class="rank-name">💬 ChatGPT</div><div class="rank-why">Le plus polyvalent et complet</div></div></div>
+        <div class="rank-item"><div class="rank-num rank-2">2</div><div><div class="rank-name">🎭 Claude</div><div class="rank-why">Meilleure qualité de texte</div></div></div>
+        <div class="rank-item"><div class="rank-num rank-3">3</div><div><div class="rank-name">✨ Gemini</div><div class="rank-why">Meilleure intégration Google</div></div></div>
+      </div>
+      <div class="rank-card">
+        <h3>📚 Meilleur pour les études</h3>
+        <div class="rank-item"><div class="rank-num rank-1">1</div><div><div class="rank-name">🔍 Perplexity</div><div class="rank-why">Sources citées, info récente</div></div></div>
+        <div class="rank-item"><div class="rank-num rank-2">2</div><div><div class="rank-name">🎭 Claude</div><div class="rank-why">Analyse & explications</div></div></div>
+        <div class="rank-item"><div class="rank-num rank-3">3</div><div><div class="rank-name">💬 ChatGPT</div><div class="rank-why">Polyvalence scolaire</div></div></div>
+      </div>
+      <div class="rank-card">
+        <h3>💻 Meilleur pour le code</h3>
+        <div class="rank-item"><div class="rank-num rank-1">1</div><div><div class="rank-name">💬 ChatGPT</div><div class="rank-why">Excellent en programmation</div></div></div>
+        <div class="rank-item"><div class="rank-num rank-2">2</div><div><div class="rank-name">🎭 Claude</div><div class="rank-why">Explique très bien le code</div></div></div>
+        <div class="rank-item"><div class="rank-num rank-3">3</div><div><div class="rank-name">✨ Gemini</div><div class="rank-why">Bon pour Python et JS</div></div></div>
+      </div>
+      <div class="rank-card">
+        <h3>🎨 Meilleur pour les images</h3>
+        <div class="rank-item"><div class="rank-num rank-1">1</div><div><div class="rank-name">🎨 Midjourney</div><div class="rank-why">Qualité artistique maximale</div></div></div>
+        <div class="rank-item"><div class="rank-num rank-2">2</div><div><div class="rank-name">🌊 Stable Diffusion</div><div class="rank-why">Gratuit et personnalisable</div></div></div>
+        <div class="rank-item"><div class="rank-num rank-3">3</div><div><div class="rank-name">🖼️ DALL·E</div><div class="rank-why">Simple via ChatGPT</div></div></div>
+      </div>
+      <div class="rank-card">
+        <h3>💸 Meilleur rapport qualité/prix</h3>
+        <div class="rank-item"><div class="rank-num rank-1">1</div><div><div class="rank-name">🪟 Copilot</div><div class="rank-why">100% gratuit et efficace</div></div></div>
+        <div class="rank-item"><div class="rank-num rank-2">2</div><div><div class="rank-name">✨ Gemini</div><div class="rank-why">Gratuit + Google intégré</div></div></div>
+        <div class="rank-item"><div class="rank-num rank-3">3</div><div><div class="rank-name">🌊 Stable Diffusion</div><div class="rank-why">Images illimitées gratuites</div></div></div>
+      </div>
+      <div class="rank-card">
+        <h3>👶 Plus simple à utiliser</h3>
+        <div class="rank-item"><div class="rank-num rank-1">1</div><div><div class="rank-name">💬 ChatGPT</div><div class="rank-why">Interface ultra intuitive</div></div></div>
+        <div class="rank-item"><div class="rank-num rank-2">2</div><div><div class="rank-name">✨ Gemini</div><div class="rank-why">Très clair et accessible</div></div></div>
+        <div class="rank-item"><div class="rank-num rank-3">3</div><div><div class="rank-name">🖼️ DALL·E</div><div class="rank-why">Simple via ChatGPT</div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GLOSSAIRE -->
+  <section class="section" id="glossaire">
+    <h2 class="section-title"><span class="icon">📖</span> Glossaire</h2>
+    <p class="section-sub">Les mots difficiles expliqués simplement</p>
+    <div class="gloss-grid">
+      <div class="gloss-item"><div class="gloss-term">Intelligence Artificielle (IA)</div><div class="gloss-def">Programme informatique qui simule l'intelligence humaine pour résoudre des problèmes.</div></div>
+      <div class="gloss-item"><div class="gloss-term">LLM (Grand Modèle de Langage)</div><div class="gloss-def">Type d'IA entraîné sur des milliards de textes pour comprendre et générer du langage.</div></div>
+      <div class="gloss-item"><div class="gloss-term">Prompt</div><div class="gloss-def">La question ou instruction que tu donnes à l'IA. Plus ton prompt est précis, meilleure sera la réponse.</div></div>
+      <div class="gloss-item"><div class="gloss-term">Hallucination</div><div class="gloss-def">Quand une IA invente une information fausse mais qui semble vraie. C'est un bug courant des IA.</div></div>
+      <div class="gloss-item"><div class="gloss-term">Freemium</div><div class="gloss-def">Modèle où un service est gratuit à la base mais avec des fonctions avancées payantes.</div></div>
+      <div class="gloss-item"><div class="gloss-term">Open Source</div><div class="gloss-def">Logiciel dont le code est public et gratuit. Tout le monde peut l'utiliser, modifier et partager.</div></div>
+      <div class="gloss-item"><div class="gloss-term">Multimodal</div><div class="gloss-def">Une IA capable de traiter plusieurs types de données : texte, images, son, vidéo.</div></div>
+      <div class="gloss-item"><div class="gloss-term">Token</div><div class="gloss-def">Unité de texte que l'IA utilise pour lire et écrire. Environ 3/4 d'un mot. Les IA ont une limite de tokens.</div></div>
+      <div class="gloss-item"><div class="gloss-term">Paramètre</div><div class="gloss-def">Nombre de "connexions" dans le réseau de neurones d'une IA. Plus il y en a, plus l'IA est puissante.</div></div>
+      <div class="gloss-item"><div class="gloss-term">Fine-tuning</div><div class="gloss-def">Entraînement supplémentaire d'une IA sur un domaine spécifique pour la rendre experte.</div></div>
+      <div class="gloss-item"><div class="gloss-term">Discord</div><div class="gloss-def">Application de messagerie populaire chez les gamers. Midjourney s'utilise via un bot Discord.</div></div>
+      <div class="gloss-item"><div class="gloss-term">API</div><div class="gloss-def">Interface qui permet à des applications de communiquer entre elles. Les développeurs utilisent l'API d'une IA pour créer leurs propres outils.</div></div>
+    </div>
+  </section>
+
+  <!-- CONCLUSION -->
+  <section class="section" id="conclusion">
+    <h2 class="section-title"><span class="icon">🎯</span> Conclusion & Recommandations</h2>
+    <p class="section-sub">Quel outil choisir selon ton profil ?</p>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-bottom:28px;">
+      <div class="intro-card">
+        <div class="ic">🎓</div>
+        <h3>Tu veux de l'aide pour tes devoirs</h3>
+        <p>→ Commence par <strong>Perplexity</strong> pour les recherches et <strong>Claude</strong> ou <strong>ChatGPT</strong> pour expliquer les cours.</p>
+      </div>
+      <div class="intro-card">
+        <div class="ic">🎨</div>
+        <h3>Tu veux créer des images</h3>
+        <p>→ <strong>Microsoft Copilot</strong> est gratuit et facile. Pour des images pro, essaie <strong>Midjourney</strong> si tu as un adulte pour t'aider.</p>
+      </div>
+      <div class="intro-card">
+        <div class="ic">💻</div>
+        <h3>Tu veux apprendre à coder</h3>
+        <p>→ <strong>ChatGPT</strong> ou <strong>Claude</strong> : demande-leur d'expliquer chaque ligne de code et de créer de petits projets avec toi.</p>
+      </div>
+      <div class="intro-card">
+        <div class="ic">📰</div>
+        <h3>Tu veux suivre l'actualité</h3>
+        <p>→ <strong>Perplexity</strong> et <strong>Gemini</strong> sont les meilleurs pour les informations récentes avec des sources fiables.</p>
+      </div>
+      <div class="intro-card">
+        <div class="ic">💸</div>
+        <h3>Tu veux tout gratuit</h3>
+        <p>→ <strong>Microsoft Copilot</strong> est le plus complet gratuitement. <strong>Gemini</strong> et <strong>ChatGPT</strong> offrent aussi de bonnes versions gratuites.</p>
+      </div>
+      <div class="intro-card">
+        <div class="ic">🌍</div>
+        <h3>Tu veux traduire et apprendre des langues</h3>
+        <p>→ <strong>ChatGPT</strong> et <strong>Claude</strong> excellent en traduction et peuvent jouer le rôle d'un professeur de langue.</p>
+      </div>
+    </div>
+
+    <div class="box box-blue">
+      <div class="box-title">📌 Le mot de la fin</div>
+      <p>L'intelligence artificielle est un outil extraordinaire qui peut t'aider à apprendre plus vite, créer des choses incroyables et explorer le monde. Mais rappelle-toi toujours : c'est <strong>ton cerveau</strong> qui doit rester le pilote. L'IA est ton co-pilote, ton assistant, jamais ton remplaçant. Utilise-la intelligemment et elle deviendra ton super-pouvoir ! 🚀</p>
+    </div>
+  </section>
+
+  <footer id="footer">
+    <p>⚡ Guide des IA 2025 • Créé pour les collégiens (11-15 ans) • Données à jour en juin 2025</p>
+    <p style="margin-top:6px;">Les informations peuvent évoluer rapidement dans le domaine de l'IA.</p>
+  </footer>
+</main>
+
+<script>
+  // ─── THEME ───
+  const html = document.documentElement;
+  const themeBtn = document.getElementById('theme-btn');
+  themeBtn.onclick = () => {
+    const isDark = html.getAttribute('data-theme') === 'dark';
+    html.setAttribute('data-theme', isDark ? 'light' : 'dark');
+    themeBtn.textContent = isDark ? '🌙 Mode sombre' : '☀️ Mode clair';
+  };
+
+  // ─── MOBILE NAV ───
+  const sidenav = document.getElementById('sidenav');
+  const overlay = document.getElementById('overlay');
+  const menuBtn = document.getElementById('menu-btn');
+  menuBtn.onclick = () => { sidenav.classList.toggle('open'); overlay.classList.toggle('show'); };
+  overlay.onclick = () => { sidenav.classList.remove('open'); overlay.classList.remove('show'); };
+
+  // ─── SEARCH FILTER ───
+  document.getElementById('search-box').addEventListener('input', function() {
+    const q = this.value.toLowerCase();
+    document.querySelectorAll('.tool-card').forEach(card => {
+      const name = card.getAttribute('data-name') || '';
+      card.classList.toggle('hidden', q.length > 0 && !name.includes(q));
+    });
+  });
+
+  // ─── ACCORDION ───
+  function toggleAcc(header) {
+    header.parentElement.classList.toggle('open');
+  }
+
+  // ─── ANIMATE BARS ON SCROLL ───
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.querySelectorAll('.score-fill, .bc-fill').forEach(el => {
+          const w = el.getAttribute('data-w') || el.getAttribute('data-w');
+          if (w) el.style.width = w + '%';
+        });
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.2 });
+
+  document.querySelectorAll('.tool-card, .chart-wrap').forEach(el => observer.observe(el));
+
+  // ─── TABLE SORT ───
+  function sortTable(id, col) {
+    const tbl = document.getElementById(id);
+    if (!tbl) return;
+    const tbody = tbl.querySelector('tbody');
+    const rows = Array.from(tbody.querySelectorAll('tr'));
+    const dir = tbl._sortDir || 1;
+    rows.sort((a, b) => {
+      const ta = a.cells[col]?.textContent.trim() || '';
+      const tb = b.cells[col]?.textContent.trim() || '';
+      const na = parseFloat(ta.replace(/[^\d.]/g, ''));
+      const nb = parseFloat(tb.replace(/[^\d.]/g, ''));
+      if (!isNaN(na) && !isNaN(nb)) return (na - nb) * dir;
+      return ta.localeCompare(tb, 'fr') * dir;
+    });
+    rows.forEach(r => tbody.appendChild(r));
+    tbl._sortDir = -dir;
+  }
+
+  // ─── ACTIVE NAV ───
+  const sections = document.querySelectorAll('section[id], div[id]');
+  const navLinks = document.querySelectorAll('.nav-link');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 80) current = s.id;
+    });
+    navLinks.forEach(a => {
+      a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+    });
+  });
+
+  // ─── FADE UP ON SCROLL ───
+  const fadeObs = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if(e.isIntersecting) { e.target.classList.add('fadeup'); fadeObs.unobserve(e.target); } });
+  }, {threshold: 0.1});
+  document.querySelectorAll('.intro-card, .rank-card, .gloss-item, .accordion').forEach(el => fadeObs.observe(el));
+</script>
+</body>
+</html>
